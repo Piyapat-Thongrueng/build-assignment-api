@@ -1,5 +1,6 @@
 import express from "express";
 import "dotenv/config";
+import cors from "cors";
 
 const app = express();
 const PORT = process.env.PORT || 4000;
@@ -14,7 +15,7 @@ app.use(
       "https://aero-insight.vercel.app", // Frontend ที่ Deploy แล้ว
       // ✅ ให้เปลี่ยน https://your-frontend.vercel.app เป็น URL จริงของ Frontend ที่ deploy แล้ว
     ],
-  })
+  }),
 );
 
 app.get("/test", (req, res) => {
