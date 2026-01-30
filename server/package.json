@@ -11,8 +11,9 @@
   "author": "",
   "license": "ISC",
   "dependencies": {
-    "express": "^4.19.2",
-    "nodemon": "^3.1.0",
-    "pg": "^8.14.1"
-  }
+    "express": "^4.22.1",
+    "nodemon": "^3.1.11",
+    "pg": "^8.17.2"
+  },
+  "type": "module"
 }
