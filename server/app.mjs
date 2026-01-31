@@ -1,12 +1,27 @@
 import express from "express";
 import connectionPool from "./utils/db.mjs";
+import cors from "cors";
 
 const app = express();
-const port = 4001;
+const PORT = process.env.PORT || 4001;
 app.use(express.json());
+app.use(
+  cors({
+    origin: [
+      "http://localhost:4001",
+      "http://localhost:5173",
+      "http://localhost:3000",
+      "https://mistu-blog-platform.vercel.app/",
+    ],
+  }),
+);
 
 app.get("/test", (req, res) => {
   return res.json("Server API is working 🚀");
+});
+
+app.get("/health", (req, res) => {
+  res.status(200).json({ message: "OK" });
 });
 
 app.post("/assignments", async (req, res) => {
@@ -47,6 +62,6 @@ app.post("/assignments", async (req, res) => {
   }
 });
 
-app.listen(port, () => {
-  console.log(`Server is running at ${port}`);
+app.listen(PORT, () => {
+  console.log(`Server is running at ${PORT}`);
 });
